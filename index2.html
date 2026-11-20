@@ -43,11 +43,71 @@
         <p>Bienvenue dans votre espace de gestion.</p>
     </section>
 
+    <!-- Form détails article -->
+<div id="form-details" class="form-details">
+
+    <div class="form-content">
+
+        <button id="fermer-details">X</button>
+            <div class="details-layout">
+            <div id="details-image"></div>
+            <div id="details-info"></div>
+        </div>
+    </div>
+
+</div>
+
     <!-- Page Catalogue -->
     <section id="catalogue" class="page">
         <h2>Catalogue des articles</h2>
         <p>Gérez vos bijoux, lingots et pièces.</p>
 <div class="filters">
+
+
+<!-- Formulaire de modification -->
+<div id="form-modifier" class="form-details">
+    <div class="form-content">
+        <button type="button" id="fermer-modifier">X</button>
+
+        <h2>Modifier l'article</h2>
+
+        <form id="modifier-form">
+
+            <label for="modifier-titre">Titre</label>
+            <input type="text" id="modifier-titre" required>
+
+            <label for="modifier-description">Description</label>
+            <textarea id="modifier-description" required></textarea>
+
+            <label for="modifier-prix">Prix</label>
+            <input type="number" id="modifier-prix" required>
+
+            <label for="modifier-categorie">Catégorie</label>
+            <input type="text" id="modifier-categorie">
+
+            <label for="modifier-matiere">Matière</label>
+            <input type="text" id="modifier-matiere">
+
+            <label for="modifier-poids">Poids</label>
+            <input type="text" id="modifier-poids">
+
+            <label for="modifier-purete">Pureté</label>
+            <input type="text" id="modifier-purete">
+
+            <label for="modifier-statut">Statut</label>
+            <select id="modifier-statut">
+                <option value="disponible">Disponible</option>
+                <option value="réservé">Réservé</option>
+                <option value="indisponible">Indisponible</option>
+            </select>
+
+            <button type="submit">Enregistrer</button>
+            <button type="button" id="annuler-modifier">Annuler</button>
+
+        </form>
+    </div>
+</div>
+
 
     <input
         type="text"
@@ -74,7 +134,7 @@
         <div id="products" class="products-container">
             <!-- Les articles seront ajoutés avec JavaScript -->
 
-            <div id="product add-product">
+            <div id="product" class="add-product">
                 <button class="add-icon">+</button>
                 <h3>Ajouter</h3>
             </div>
