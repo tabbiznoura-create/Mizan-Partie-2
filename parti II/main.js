@@ -426,6 +426,7 @@ modifierForm.addEventListener("submit", async function (e) {
 
     try {
         const savedProduct = await updateProduct(
+
             selectedProductId,
             updatedProduct
         );
@@ -439,6 +440,7 @@ modifierForm.addEventListener("submit", async function (e) {
         });
 
         filterAndSortProducts();
+        
 
         messageModifier.textContent =
             "Article modifié avec succès !";
