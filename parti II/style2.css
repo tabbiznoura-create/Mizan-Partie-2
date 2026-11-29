@@ -1,3 +1,51 @@
+#message-modifier {
+    margin: 10px 0;
+    color: #B58A32;
+    font-weight: bold;
+}
+
+#page-message,
+#message-ajouter,
+#message-modifier,
+#message-suppression {
+    margin: 10px 0;
+    color: #B58A32;
+    font-weight: bold;
+}
+
+#loading-message {
+    text-align: center;
+    padding: 15px;
+}
+
+#offline-banner {
+    background-color: #fff0d5;
+    color: #805500;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.dark-theme {
+    background-color: #222;
+    color: white;
+}
+
+.dark-theme .product,
+.dark-theme .form-content {
+    background-color: #333;
+    color: white;
+}
+
+.message-erreur {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
 .page {
     display: none;
 }
@@ -127,8 +175,8 @@
 }
 
 .product .card-actions img {
-    width: 40px;
-    height: 40px;
+    width: 30px;
+    height: 30px;
     object-fit: contain;
     cursor: pointer;
     border-radius: 20px;
@@ -152,6 +200,21 @@
 #modifier-form input,
 #modifier-form textarea,
 #modifier-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+#ajouter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#ajouter-form input,
+#ajouter-form textarea,
+#ajouter-form select {
     width: 100%;
     padding: 10px;
     border: 1px solid #ddd;

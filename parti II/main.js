@@ -1,5 +1,13 @@
 
-import { getproduct, getProductById, request } from "./api.js";
+import {
+    getproduct,
+    getProductById,
+    addProduct,
+    updateProduct,
+    patchProduct
+} from "./api.js";
+
+const messageAjouter = document.getElementById("message-ajouter");
 
 const buttons = document.querySelectorAll(".nav-button");
 const pages = document.querySelectorAll(".page");
@@ -28,6 +36,41 @@ const modifierStatut = document.getElementById("modifier-statut");
 
 const fermerModifier = document.getElementById("fermer-modifier");
 const annulerModifier = document.getElementById("annuler-modifier");
+
+const ajouterModal = document.getElementById("form-ajouter");
+const ajouterForm = document.getElementById("ajouter-form");
+
+const fermerAjouter = document.getElementById("fermer-ajouter");
+const annulerAjouter = document.getElementById("annuler-ajouter");
+const addCard = document.querySelector(".add-product");
+const ajouterImage = document.getElementById("ajouter-image");
+
+const ajouterTitre = document.getElementById("ajouter-titre");
+const ajouterDescription = document.getElementById("ajouter-description");
+const ajouterPrix = document.getElementById("ajouter-prix");
+const ajouterCategorie = document.getElementById("ajouter-categorie");
+const ajouterMatiere = document.getElementById("ajouter-matiere");
+const ajouterPoids = document.getElementById("ajouter-poids");
+const ajouterPurete = document.getElementById("ajouter-purete");
+const ajouterStatut = document.getElementById("ajouter-statut");
+const btnAjouter = document.getElementById("btn-ajouter");
+
+const messageModifier = document.getElementById("message-modifier");
+
+
+
+
+addCard.addEventListener("click", function () {
+    ajouterModal.style.display = "flex";
+});
+
+fermerAjouter.addEventListener("click", function () {
+    ajouterModal.style.display = "none";
+});
+
+annulerAjouter.addEventListener("click", function () {
+    ajouterModal.style.display = "none";
+});
 
 
 let selectedProductId = null;
@@ -86,6 +129,42 @@ function displayProducts(products) {
         const detailsButton = document.createElement("button");
         detailsButton.textContent = "Voir détails";
         detailsButton.classList.add("details-button");
+
+
+        const patchButton = document.createElement("button");
+patchButton.type = "button";
+patchButton.textContent = "Changer statut";
+
+patchButton.addEventListener("click", async function () {
+    const statuses = [
+        "disponible",
+        "réservé",
+        "indisponible"
+    ];
+
+    const currentIndex = statuses.indexOf(pro.status);
+    const nextIndex = (currentIndex + 1) % statuses.length;
+    const newStatus = statuses[nextIndex];
+
+    try {
+        const updatedProduct = await patchProduct(pro.id, {
+            status: newStatus
+        });
+
+        allProducts = allProducts.map(function (product) {
+            if (product.id === pro.id) {
+                return updatedProduct;
+            }
+
+            return product;
+        });
+
+        filterAndSortProducts();
+
+    } catch (error) {
+        console.error(error);
+    }
+});
 
         detailsButton.addEventListener("click", async function () {
             try {
@@ -171,6 +250,7 @@ cardActions.classList.add("card-buttons");
 
 cardActions.appendChild(actions);
 cardActions.appendChild(detailsButton);
+cardActions.appendChild(patchButton);
 
 // Ajouter les éléments à la carte
 card.appendChild(image);
@@ -179,7 +259,7 @@ card.appendChild(description);
 card.appendChild(price);
 card.appendChild(cardActions);
 
-        container.appendChild(card);
+container.appendChild(card);
     
 editIcon.addEventListener("click", function () {
     selectedProduct = pro;
@@ -202,39 +282,98 @@ editIcon.addEventListener("click", function () {
 }
 
 
-modifierForm.addEventListener("submit", async function (e) {
+
+
+
+
+
+function lireImage(fichier) {
+    return new Promise(function (resolve, reject) {
+        const reader = new FileReader();
+
+        reader.onload = function () {
+            resolve(reader.result);
+        };
+
+        reader.onerror = function () {
+            reject(new Error("Impossible de lire l'image"));
+        };
+
+        reader.readAsDataURL(fichier);
+    });
+}
+
+ajouterForm.addEventListener("submit", async function (e) {
     e.preventDefault();
 
-    const updatedProduct = {
-        ...selectedProduct,
-        title: modifierTitre.value.trim(),
-        description: modifierDescription.value.trim(),
-        price: Number(modifierPrix.value),
-        category: modifierCategorie.value.trim(),
-        material: modifierMatiere.value.trim(),
-        weight: modifierPoids.value.trim(),
-        purity: modifierPurete.value.trim(),
-        status: modifierStatut.value
-    };
+    const titre = ajouterTitre.value.trim();
+    const description = ajouterDescription.value.trim();
+    const prix = Number(ajouterPrix.value);
+
+    // Validation
+    if (titre.length < 3 || titre.length > 80) {
+        messageAjouter.textContent = "Le titre doit contenir entre 3 et 80 caractères.";
+        return;
+    }
+
+    if (description.length < 10) {
+        messageAjouter.textContent = "La description doit contenir au moins 10 caractères.";
+        return;
+    }
+
+    if (prix <= 0 || ajouterPrix.value === "") {
+        messageAjouter.textContent = "Le prix doit être supérieur à 0.";
+        return;
+    }
 
     try {
-        await request(`/articles/${selectedProductId}`, {
-            method: "PUT",
-            body: JSON.stringify(updatedProduct)
-        });
+        btnAjouter.disabled = true;
+        btnAjouter.textContent = "Ajout en cours...";
 
-        allProducts = allProducts.map(pro =>
-            pro.id === selectedProductId ? updatedProduct : pro
-        );
+        // Lire l'image choisie
+        const fichierImage = ajouterImage.files[0];
+
+        const image = fichierImage
+            ? await lireImage(fichierImage)
+            : "";
+
+        // Créer le nouvel article
+        const newProduct = {
+            title: titre,
+            description: description,
+            price: prix,
+            category: ajouterCategorie.value.trim(),
+            material: ajouterMatiere.value.trim(),
+            weight: ajouterPoids.value.trim(),
+            purity: ajouterPurete.value.trim(),
+            status: ajouterStatut.value,
+            image: image,
+            createdAt: new Date().toISOString()
+        };
+
+        const createdProduct = await addProduct(newProduct);
+
+        allProducts.unshift(createdProduct);
 
         filterAndSortProducts();
 
-        modifierModal.style.display = "none";
+        ajouterForm.reset();
 
-        console.log("Article modifié avec succès");
+        messageAjouter.textContent = "Article ajouté avec succès !";
+
+        setTimeout(function () {
+            ajouterModal.style.display = "none";
+            messageAjouter.textContent = "";
+        }, 1000);
 
     } catch (error) {
-        console.error("Erreur modification :", error);
+        messageAjouter.textContent = "Erreur : impossible d'ajouter l'article. Réessayez.";
+
+        console.error(error);
+
+    } finally {
+        btnAjouter.disabled = false;
+        btnAjouter.textContent = "Ajouter l'article";
     }
 });
 
@@ -245,6 +384,77 @@ fermerModifier.addEventListener("click", function () {
 
 annulerModifier.addEventListener("click", function () {
     modifierModal.style.display = "none";
+});
+
+modifierForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const titre = modifierTitre.value.trim();
+    const description = modifierDescription.value.trim();
+    const prix = Number(modifierPrix.value);
+
+    // Validation
+    if (titre.length < 3 || titre.length > 80) {
+        messageModifier.textContent =
+            "Le titre doit contenir entre 3 et 80 caractères.";
+        return;
+    }
+
+    if (description.length < 10) {
+        messageModifier.textContent =
+            "La description doit contenir au moins 10 caractères.";
+        return;
+    }
+
+    if (modifierPrix.value === "" || prix <= 0) {
+        messageModifier.textContent =
+            "Le prix doit être supérieur à 0.";
+        return;
+    }
+
+    const updatedProduct = {
+        ...selectedProduct,
+        title: titre,
+        description: description,
+        price: prix,
+        category: modifierCategorie.value.trim(),
+        material: modifierMatiere.value.trim(),
+        weight: modifierPoids.value.trim(),
+        purity: modifierPurete.value.trim(),
+        status: modifierStatut.value
+    };
+
+    try {
+        const savedProduct = await updateProduct(
+            selectedProductId,
+            updatedProduct
+        );
+
+        allProducts = allProducts.map(function (product) {
+            if (product.id === selectedProductId) {
+                return savedProduct;
+            }
+
+            return product;
+        });
+
+        filterAndSortProducts();
+
+        messageModifier.textContent =
+            "Article modifié avec succès !";
+
+        setTimeout(function () {
+            modifierModal.style.display = "none";
+            messageModifier.textContent = "";
+        }, 1000);
+
+    } catch (error) {
+        // console.error(error);
+        console.error(JSON.stringify(error, null, 2));
+
+        messageModifier.textContent =
+            "Erreur : impossible de modifier l'article.";
+    }
 });
 
 function filterAndSortProducts() {
