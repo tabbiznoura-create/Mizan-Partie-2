@@ -23,31 +23,192 @@
     </header>
 
 <main>
-    <nav class="navigation">
-        <button class="nav-button active" data-page="dashboard">
-            Dashboard
-        </button>
+    
+<nav class="navigation">
+    <button class="nav-button active" data-page="catalogue">
+        Catalogue
+    </button>
+</nav>
 
-        <button class="nav-button" data-page="catalogue">
-            Catalogue
-        </button>
 
-        <button class="nav-button" data-page="reservations">
-            Réservations
-        </button>
-    </nav>
 
-    <!-- Page Dashboard -->
-    <section id="dashboard" class="page active">
-        <h2>Tableau de bord</h2>
-        <p>Bienvenue dans votre espace de gestion.</p>
-    </section>
+    <!-- Form détails article -->
+<div id="form-details" class="form-details">
+
+    <div class="form-content">
+
+        <button id="fermer-details">X</button>
+            <div class="details-layout">
+            <div id="details-image"></div>
+            <div id="details-info"></div>
+        </div>
+    </div>
+
+</div>
 
     <!-- Page Catalogue -->
-    <section id="catalogue" class="page">
+    <section id="catalogue" class="page active">
+
+        <p id="loading-message" hidden>Chargement...</p>
+
+<p id="page-message" hidden></p>
+
+<p id="offline-banner" hidden>
+    Vous êtes hors ligne.
+</p>
+
+<button type="button" id="actualiser">
+    Actualiser
+</button>
+
         <h2>Catalogue des articles</h2>
         <p>Gérez vos bijoux, lingots et pièces.</p>
 <div class="filters">
+
+
+<!-- Formulaire de modification -->
+<div id="form-modifier" class="form-details">
+    <div class="form-content">
+        <button type="button" id="fermer-modifier">X</button>
+
+        <h2>Modifier l'article</h2>
+
+        <form id="modifier-form">
+
+            <label for="modifier-titre">Titre</label>
+            <input type="text" id="modifier-titre" required>
+
+            <label for="modifier-description">Description</label>
+            <textarea id="modifier-description" required></textarea>
+
+            <label for="modifier-prix">Prix</label>
+            <input type="number" id="modifier-prix" required>
+
+            <label for="modifier-categorie">Catégorie</label>
+            <input type="text" id="modifier-categorie">
+
+            <label for="modifier-matiere">Matière</label>
+            <input type="text" id="modifier-matiere">
+
+            <label for="modifier-poids">Poids</label>
+            <input type="text" id="modifier-poids">
+
+            <label for="modifier-purete">Pureté</label>
+            <input type="text" id="modifier-purete">
+
+            <label for="modifier-statut">Statut</label>
+            <select id="modifier-statut">
+                <option value="disponible">Disponible</option>
+                <option value="réservé">Réservé</option>
+                <option value="indisponible">Indisponible</option>
+            </select>
+
+
+            <select id="devise">
+    <option value="MAD">MAD</option>
+    <option value="USD">USD</option>
+    <option value="EUR">EUR</option>
+</select>
+
+<button type="button" id="voir-favoris">
+    Voir favoris
+</button>
+
+<button type="button" id="theme-button">
+    Changer le thème
+</button>
+
+<button type="button" id="reset-filtres">
+    Réinitialiser
+</button>
+
+            <p id="message-modifier"></p>
+
+            <button type="submit">Enregistrer</button>
+            <button type="button" id="annuler-modifier">Annuler</button>
+
+        </form>
+    </div>
+</div>
+
+<!-- Confirmation de suppression -->
+<div id="form-supprimer" class="form-details">
+    <div class="form-content">
+        <button type="button" id="fermer-suppression">X</button>
+
+        <h2>Supprimer l'article</h2>
+
+        <p id="message-suppression"></p>
+
+        <button type="button" id="confirmer-suppression">
+            Confirmer
+        </button>
+
+        <button type="button" id="annuler-suppression">
+            Annuler
+        </button>
+    </div>
+</div>
+
+
+<!-- Formulaire d'ajout -->
+<div id="form-ajouter" class="form-details">
+    <div class="form-content">
+        
+        <button type="button" id="fermer-ajouter">X</button>
+
+        
+        <h2>Ajouter un article</h2>
+
+        <form id="ajouter-form">
+
+            <label for="ajouter-titre">Titre</label>
+            <input type="text" id="ajouter-titre" required>
+
+            <label for="ajouter-description">Description</label>
+            <textarea id="ajouter-description" required></textarea>
+
+            <label for="ajouter-prix">Prix (MAD)</label>
+            <input type="number" id="ajouter-prix" required>
+
+            <label for="ajouter-categorie">Catégorie</label>
+            <input type="text" id="ajouter-categorie" required>
+
+            <label for="ajouter-matiere">Matière</label>
+            <input type="text" id="ajouter-matiere" required>
+
+            <label for="ajouter-poids">Poids</label>
+            <input type="text" id="ajouter-poids" required>
+
+            <label for="ajouter-purete">Pureté</label>
+            <input type="text" id="ajouter-purete" required>
+
+            <label for="ajouter-statut">Statut</label>
+            <select id="ajouter-statut">
+                <option value="all">Tous les statuts</option>
+                <option value="disponible">Disponible</option>
+                <option value="réservé">Réservé</option>
+                <option value="indisponible">Indisponible</option>
+            </select>
+
+
+            <label for="ajouter-image">Choisir une image</label>
+            <input type="file" id="ajouter-image" accept="image/*" required>
+
+            <p id="message-ajouter"></p>
+            <button type="submit" id="btn-ajouter">
+                Ajouter l'article
+            </button>
+
+            <button type="button" id="annuler-ajouter">
+                Annuler
+            </button>
+
+        </form>
+    </div>
+</div>
+
+
 
     <input
         type="text"
@@ -74,7 +235,7 @@
         <div id="products" class="products-container">
             <!-- Les articles seront ajoutés avec JavaScript -->
 
-            <div id="product add-product">
+            <div id="product" class="add-product">
                 <button class="add-icon">+</button>
                 <h3>Ajouter</h3>
             </div>

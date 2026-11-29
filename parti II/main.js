@@ -1,10 +1,10 @@
-
 import {
     getproduct,
     getProductById,
     addProduct,
     updateProduct,
-    patchProduct
+    patchProduct,
+    deleteProduct
 } from "./api.js";
 
 const messageAjouter = document.getElementById("message-ajouter");
@@ -43,8 +43,8 @@ const ajouterForm = document.getElementById("ajouter-form");
 const fermerAjouter = document.getElementById("fermer-ajouter");
 const annulerAjouter = document.getElementById("annuler-ajouter");
 const addCard = document.querySelector(".add-product");
-const ajouterImage = document.getElementById("ajouter-image");
 
+const ajouterImage = document.getElementById("ajouter-image");
 const ajouterTitre = document.getElementById("ajouter-titre");
 const ajouterDescription = document.getElementById("ajouter-description");
 const ajouterPrix = document.getElementById("ajouter-prix");
@@ -59,6 +59,37 @@ const messageModifier = document.getElementById("message-modifier");
 
 
 
+
+const supprimerModal = document.getElementById("form-supprimer");
+const fermerSuppression = document.getElementById("fermer-suppression");
+const confirmerSuppression = document.getElementById("confirmer-suppression");
+const annulerSuppression = document.getElementById("annuler-suppression");
+const messageSuppression = document.getElementById("message-suppression");
+
+let productToDelete = null;
+
+
+confirmerSuppression.addEventListener("click", async function () {
+    if (!productToDelete) return;
+
+    try {
+        await deleteProduct(productToDelete.id);
+
+        allProducts = allProducts.filter(function (product) {
+            return product.id !== productToDelete.id;
+        });
+
+        filterAndSortProducts();
+
+        supprimerModal.style.display = "none";
+        productToDelete = null;
+
+    } catch (error) {
+        console.error(error);
+        messageSuppression.textContent =
+            "Erreur : impossible de supprimer l'article.";
+    }
+});
 
 addCard.addEventListener("click", function () {
     ajouterModal.style.display = "flex";
@@ -101,11 +132,13 @@ buttons.forEach(button => {
     });
 });
 
+
 function displayProducts(products) {
     const container = document.getElementById("products");
-    const addCard = container.querySelector(".add-product");
 
-    container.replaceChildren();
+      container.querySelectorAll(".product").forEach(function(card) {
+        card.remove();
+    });
 
     products.forEach(pro => {
         const card = document.createElement("div");
@@ -241,9 +274,10 @@ patchButton.addEventListener("click", async function () {
         actions.appendChild(deleteIcon);
 
         // Supprimer la carte
-        deleteIcon.addEventListener("click", function () {
-            card.remove();
-        });
+deleteIcon.addEventListener("click", function () {
+    productToDelete = pro;
+    supprimerModal.style.display = "flex";
+});
       // Regrouper les boutons dans une seule ligne
 const cardActions = document.createElement("div");
 cardActions.classList.add("card-buttons");
@@ -282,7 +316,14 @@ editIcon.addEventListener("click", function () {
 }
 
 
+fermerSuppression.addEventListener("click", function () {
+    supprimerModal.style.display = "none";
+});
 
+annulerSuppression.addEventListener("click", function () {
+    supprimerModal.style.display = "none";
+    productToDelete = null;
+});
 
 
 
