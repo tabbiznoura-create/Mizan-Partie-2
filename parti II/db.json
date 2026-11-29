@@ -21,7 +21,7 @@
       "material": "Argent",
       "weight": "12",
       "purity": "925",
-      "price": 80015,
+      "price": 764,
       "status": "disponible",
       "image": "./parti II/assets/images/11.jpg",
       "createdAt": "2026-11-17"
@@ -71,9 +71,9 @@
       "description": "Boucles d'oreilles élégantes en or jaune",
       "category": "Boucles d'oreilles",
       "material": "Or",
-      "weight": 3,
+      "weight": "3",
       "purity": "18 carats",
-      "price": 1800,
+      "price": 180021,
       "status": "disponible",
       "image": "./parti II/assets/images/4.jpg",
       "createdAt": "2026-11-15"
