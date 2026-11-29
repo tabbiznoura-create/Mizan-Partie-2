@@ -32,6 +32,22 @@ export async function addProduct(product) {
     });
 }
 
+// Modification complète avec PUT
+export async function updateProduct(id, product) {
+    return await request(`/articles/${id}`, {
+        method: "PUT",
+        body: JSON.stringify(product)
+    });
+}
+
+// Modification partielle avec PATCH
+export async function patchProduct(id, changes) {
+    return await request(`/articles/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify(changes)
+    });
+}
+
 export async function request(path, options = {}) {
 
     const controller = new AbortController();
