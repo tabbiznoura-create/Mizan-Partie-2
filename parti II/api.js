@@ -1,6 +1,11 @@
 
 const BASE_URL = "http://localhost:3000";
 
+export async function deleteProduct(id) {
+    return await request(`/articles/${id}`, {
+        method: "DELETE"
+    });
+}
 
 export async function getproduct() {
     try {
