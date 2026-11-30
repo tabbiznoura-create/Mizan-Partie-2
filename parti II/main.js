@@ -7,6 +7,15 @@ import {
     deleteProduct
 } from "./api.js";
 
+import {
+    showLoading,
+    showEmpty,
+    showNoResults,
+    hideState,
+    showError,
+    showSuccess
+} from "./ui.js";
+
 const messageAjouter = document.getElementById("message-ajouter");
 
 const buttons = document.querySelectorAll(".nav-button");
@@ -69,11 +78,48 @@ const messageSuppression = document.getElementById("message-suppression");
 let productToDelete = null;
 
 
+
+
+const retryButton = document.getElementById("retry-button");
+
+async function loadProducts() {
+    showLoading();
+
+    try {
+        allProducts = await getproduct();
+
+        if (allProducts.length === 0) {
+            displayProducts([]);
+            showEmpty();
+            return;
+        }
+
+        filterAndSortProducts();
+
+    } catch (error) {
+        console.error(error);
+        showError(error);
+    }
+}
+
+
+// Réessayer après une erreur
+retryButton.addEventListener("click", function () {
+    loadProducts();
+});
+
+
+// Chargement initial
+loadProducts();
+
+
 confirmerSuppression.addEventListener("click", async function () {
     if (!productToDelete) return;
 
     try {
         await deleteProduct(productToDelete.id);
+
+        showSuccess("Article supprimé avec succès.");
 
         allProducts = allProducts.filter(function (product) {
             return product.id !== productToDelete.id;
@@ -394,6 +440,8 @@ ajouterForm.addEventListener("submit", async function (e) {
 
         const createdProduct = await addProduct(newProduct);
 
+        showSuccess("Article ajouté avec succès.");
+
         allProducts.unshift(createdProduct);
 
         filterAndSortProducts();
@@ -468,9 +516,12 @@ modifierForm.addEventListener("submit", async function (e) {
     try {
         const savedProduct = await updateProduct(
 
+            
             selectedProductId,
             updatedProduct
         );
+        
+        showSuccess("Article modifié avec succès.");
 
         allProducts = allProducts.map(function (product) {
             if (product.id === selectedProductId) {
@@ -538,7 +589,14 @@ function filterAndSortProducts() {
         );
     }
 
-    displayProducts(products);
+    // Vérifier les résultats
+    if (products.length === 0) {
+        displayProducts([]);
+        showNoResults();
+    } else {
+        hideState();
+        displayProducts(products);
+    }
 }
 
 // Recherche
@@ -550,13 +608,3 @@ filterStatus.addEventListener("change", filterAndSortProducts);
 // Tri
 sortSelect.addEventListener("change", filterAndSortProducts);
 
-async function init() {
-    try {
-        allProducts = await getproduct();
-        displayProducts(allProducts);
-    } catch (error) {
-        console.error(error);
-    }
-}
-
-init();

@@ -46,6 +46,17 @@
 
 </div>
 
+
+
+<!-- Message de succès -->
+<p id="success-message" aria-live="polite"></p>
+
+
+
+
+
+
+
     <!-- Page Catalogue -->
     <section id="catalogue" class="page active">
 
@@ -63,6 +74,7 @@
 
         <h2>Catalogue des articles</h2>
         <p>Gérez vos bijoux, lingots et pièces.</p>
+
 <div class="filters">
 
 
@@ -232,6 +244,17 @@
 
 
 </div>
+
+<!-- Message d'état sous les articles -->
+        <div id="interface-state" aria-live="polite">
+         <p id="state-message"></p>
+
+    <button type="button" id="retry-button" hidden>
+        Réessayer
+    </button>
+</div>
+
+
         <div id="products" class="products-container">
             <!-- Les articles seront ajoutés avec JavaScript -->
 
@@ -241,7 +264,45 @@
             </div>
 
         </div>
+
     </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     <!-- Page Réservations -->
     <section id="reservations" class="page">
