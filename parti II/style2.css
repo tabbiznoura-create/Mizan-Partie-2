@@ -275,3 +275,38 @@
 #details-info {
     flex: 1;
 }
+
+
+/* us-06 */
+#interface-state {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    background-color: #f8f5ed;
+}
+
+#state-message {
+    margin-bottom: 12px;
+    color: #333;
+}
+
+#retry-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #b38b45;
+    color: white;
+    cursor: pointer;
+}
+
+#retry-button:hover {
+    background-color: #947039;
+}
+
+#success-message {
+    color: #218838;
+    margin: 10px 0;
+    font-weight: bold;
+}
